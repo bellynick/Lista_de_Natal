@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trégua de Natal | Placar de Doações</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+  <!-- INTRODUÇÃO -->
+  <div id="intro">
+    <!-- Logo aparece primeiro -->
+     <h2>Operação Trégua de Natal</h2>
+    <img src="QG.png" alt="Operação Trégua de Natal" class="intro-logo">
+    <!--  Barra aparece depois -->
+    <div class="barra-container">
+      <div class="barra-progresso"></div>
+    </div>
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <div id="conteudo" style="display:none;">
+    <header>
+      <h2>🏆 Placar de Doações da Trégua de Natal do QG 🏆</h2>
+      <h3>Operação Beneficente</h3>
+    </header>
+
+    <main class="placar-container">
+      <!-- Placar Individual -->
+      <section class="placar">
+        <h3>Participantes</h3>
+        <table id="tabela-participantes">
+          <thead>
+            <tr>
+              <th>Número</th>
+              <th>Nome</th>
+              <th>Pontos</th>
+            </tr>
+          </thead>
+          <!--  corpo vazio (será preenchido pelo JS) -->
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <!-- Placar Times -->
+      <section class="placar">
+        <h3>Times</h3>
+        <table id="tabela-times">
+          <thead>
+            <tr>
+              <th>Times</th>
+              <th>Pontos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Time Com Faixa</td><td class="valor">0</td></tr>
+            <tr><td>Time Sem Faixa</td><td class="valor">0</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <!-- Painel Administrativo -->
+    <section id="admin-panel" style="display:none; margin-top:30px;">
+      <h3>Painel Administrativo</h3>
+
+      <h4>Participantes</h4>
+      <label for="numParticipante">Número: </label>
+      <input type="text" id="numParticipante" placeholder="Ex: 4">
+
+      <label for="nomeParticipante">Nome: </label>
+      <input type="text" id="nomeParticipante" placeholder="Ex: João">
+
+      <label for="valorParticipante">Pontos: </label>
+      <input type="number" id="valorParticipante" placeholder="Ex: 100">
+
+      <button onclick="editarParticipante()">Salvar/Editar</button>
+      <button onclick="apagarParticipante()">Apagar</button>
+      
+      <br><br>
+
+      <h4>Times</h4>
+      <label for="nomeTime">Nome: </label>
+      <input type="text" id="nomeTime" placeholder="Ex: Time Com Faixa">
+
+      <label for="valorTime">Pontos: </label>
+      <input type="number" id="valorTime" placeholder="Ex: 500">
+
+      <button onclick="editarTime()">Salvar/Editar</button>
+      <button onclick="apagarTime()">Apagar</button>
+
+      <br><br>
+
+      <button onclick="verVencedor()">Ver Vencedor</button>
+    </section>
+
+    <!-- Botão rápido -->
+    <button id="btn-vencedor" onclick="verVencedor()" 
+      style="background:gold; color:black; border:2px solid #c77a00; padding:8px 12px; margin-top:20px;">
+      Ver Vencedor
+    </button>
+
+    <!-- Login -->
+    <section id="login-panel" style="margin-top:30px; text-align:center;">
+      <h3>Login do Administrador</h3>
+      <input type="password" id="senha" placeholder="Digite a senha">
+      <button onclick="login()">Entrar</button>
+    </section>
+  </div>
+
+  <audio id="musicaNatal" autoplay loop>
+  <source src="Natal.mp3" type="audio/mpeg">
+  Seu navegador não suporta áudio em HTML5.
+</audio>
+
+  <!-- Seu Script principal -->
+  <script src="script.js"></script>
+
+  <!-- SCRIPT da introdução -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      // Espera a animação de carregamento terminar
+      setTimeout(() => {
+        const intro = document.getElementById("intro");
+        const conteudo = document.getElementById("conteudo");
+        if (intro && conteudo) {
+          intro.classList.add("fade-out");
+          setTimeout(() => {
+            intro.style.display = "none";
+            conteudo.style.display = "block";
+          }, 600);
+        }
+      }, 3500); // 3.5 segundos total
+    });
+document.addEventListener("DOMContentLoaded", () => {
+  const audio = document.getElementById("musicaNatal");
+
+  // Quando o usuário interagir, começa a tocar
+  document.body.addEventListener("click", () => {
+    audio.play().catch(() => {});
+  }, { once: true });
+});
+  </script>
+  
+</body>
+</html>
